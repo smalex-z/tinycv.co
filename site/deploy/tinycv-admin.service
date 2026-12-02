@@ -1,0 +1,15 @@
+[Unit]
+Description=tinycv.co resume uploader
+After=network.target
+[Service]
+User=tinycv
+EnvironmentFile=/etc/tinycv-admin.env
+ExecStart=/usr/bin/python3 /opt/tinycv-admin/admin-server.py
+Restart=always
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/srv/tinycv-data
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Update resume</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f9fafb;color:#111827;font:16px/1.5 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){body{background:#0c0e12;color:#e8eaee}input{background:#14171c;color:inherit}}
+form{width:min(380px,90vw);display:grid;gap:12px}
+input,button{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid #9ca3af66}
+button{background:#2563eb;color:#fff;border-color:#2563eb;font-weight:600;cursor:pointer}
+#msg{min-height:1.5em;font-size:.92rem}
+</style></head><body>
+<form id="f">
+  <h1 style="font-size:1.3rem;margin:0">Update resume</h1>
+  <input id="pw" type="password" placeholder="Hint: guinea pig name" autocomplete="current-password" required>
+  <input id="file" type="file" accept="application/pdf" required>
+  <button>Upload</button>
+  <div id="msg"></div>
+</form>
+<script>
+f.onsubmit=async e=>{e.preventDefault();msg.textContent="Uploading...";
+ try{const r=await fetch("/admin/resume",{method:"PUT",headers:{"X-Password":pw.value},body:file.files[0]});
+ msg.textContent=r.ok?"Done. Live at /resume.pdf":"Failed: "+(await r.text());}catch(x){msg.textContent="Failed: "+x}};
+</script></body></html>
